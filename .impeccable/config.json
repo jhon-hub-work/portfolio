@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-09-20T05:43:57.516Z",
+        "reason": "full-bleed hairline section rules (strip/svc-row/stack-group/xp/marquee) are the editorial divider system; rows carry 22-34px vertical padding inside"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-09-20T05:43:57.989Z",
+        "reason": "Anton display headings and mono eyebrow labels; uppercase is the requested landonorris.com direction"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-09-20T05:43:58.559Z",
+        "reason": "0.84 leading on the Anton display face only; body copy is 1.7"
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-09-20T05:43:59.155Z",
+        "reason": "mono label system used deliberately for eyebrows, tags and captions"
+      },
+      {
+        "rule": "numbered-section-labels",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-09-20T05:44:23.350Z",
+        "reason": "numbered section eyebrows are the landonorris.com pattern the user asked for, and were already the convention on his previous site"
+      }
+    ]
+  }
+}

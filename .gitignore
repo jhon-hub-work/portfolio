@@ -7,3 +7,7 @@ Thumbs.db
 # Local scratch
 *.tmp
 *.log
+
+.shots/
+.playwright-mcp/
+index.html.bak

@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>A conversion-first portfolio and long-form engineering case study.</strong><br/>
-  Hand-written HTML, CSS, and JavaScript. No framework, no build step, no dependencies.
+  Hand-written HTML, CSS, and JavaScript. No framework, no build step, no bundler.
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://jhonmbuerano.netlify.app"><strong>Live site</strong></a> ·
+  <a href="https://jhonsportfolio.netlify.app"><strong>Live site</strong></a> ·
   <a href="https://wave3-portfolio.netlify.app"><strong>Wave3 case study</strong></a>
 </p>
 
@@ -24,7 +24,7 @@
 
 Two pages with one job each:
 
-- **`index.html`** — the portfolio. Positioning, featured work, and a booking CTA.
+- **`index.html`** — the portfolio. Positioning, two featured projects (Wave3 Collective and Salo), and a booking CTA.
 - **`wave3-case-study.html`** — a long-form engineering case study on [Wave3 Collective](https://github.com/jhon-hub-work/wave3), covering the business context, the architecture, and the decisions behind it.
 
 ## Problem
@@ -47,6 +47,7 @@ know — and lose the reader before any evidence arrives.
 | Chosen | Over | Why |
 |---|---|---|
 | Hand-written HTML/CSS/JS | React / Next.js / Astro | Two static pages. A framework adds a build step, a dependency tree, and bundle weight in exchange for component reuse this site has no need of. |
+| Lenis + Motion as ES modules from a CDN | npm install and a bundler | The scroll feel and the scroll-linked animation are worth two small libraries, but not a build step. They load in a `<script type="module">` behind a `try`/`catch`, and the page renders and reveals correctly without them. |
 | No build step | Vite / bundler pipeline | What you read in the repo is byte-for-byte what runs in production. Nothing to break, nothing to rebuild years from now. |
 | Semantic HTML + JSON-LD | Framework SEO plugins | Structured data and meta tags are a handful of lines written directly, not a plugin to configure and keep current. |
 | Netlify static hosting | A Node server | Nothing here needs a runtime. Static hosting is faster, free, and has no attack surface to maintain. |
@@ -62,6 +63,7 @@ index.html                  Portfolio — hero, work, positioning, booking CTA
 wave3-case-study.html       Long-form Wave3 engineering case study
 Jhon-Buerano-Resume.pdf     Resume, linked from both pages
 *.jpg                       Screenshots of Wave3 (storefront, admin, mobile)
+salo-*.png                  Screenshots of Salo (host board, guest screens, guest flow)
 ```
 
 Flat on purpose. Two pages and their assets do not need a directory tree.
@@ -87,6 +89,8 @@ directory is the repository root.
 
 - [ ] Real client testimonials (placeholder section is commented out until quotes are genuine)
 - [ ] Case studies for the salon booking platform and the AI automation client work
+- [ ] Re-shoot the Salo host-board screenshot against a real domain - the current one still shows a `localhost` event link
+- [ ] Cut-out portrait for the hero - the studio shot is masked and desaturated to fake one
 - [ ] Compress and convert screenshots to WebP with `<picture>` fallbacks
 - [ ] Lighthouse pass — target 100 across performance, accessibility, and SEO
 - [ ] Replace the inline SVG favicon with a proper icon set
@@ -105,5 +109,5 @@ All rights reserved. The code is public to be read; the writing, branding, and i
 
 <p align="center">
   <sub>Designed, built, and written by <strong>Jhon Buerano</strong>.</sub><br/>
-  <sub><a href="https://jhonmbuerano.netlify.app">Portfolio</a> · <a href="https://www.linkedin.com/in/jhon-mycho-buerano">LinkedIn</a></sub>
+  <sub><a href="https://jhonsportfolio.netlify.app">Portfolio</a> · <a href="https://www.linkedin.com/in/jhon-mycho-buerano">LinkedIn</a></sub>
 </p>
