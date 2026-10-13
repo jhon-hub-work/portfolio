@@ -1,0 +1,20 @@
+const { chromium } = require('D:/Work/Claude/career-ops/node_modules/playwright-core');
+const OUT = 'D:/Work/Claude/portfolio/library/renders/';
+const URL = process.argv[2] || 'http://localhost:8899/index.html?assets=library/test/standin/';
+const W = +process.argv[3] || 1440, H = +process.argv[4] || 900;
+(async () => {
+  const b = await chromium.launch({ channel: 'msedge', headless: true, args: ['--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+  const p = await (await b.newContext({ viewport: { width: W, height: H } })).newPage();
+  const errs = [];
+  p.on('console', m => { if (['error', 'warning'].includes(m.type())) console.log('[console]', m.type(), m.text().slice(0, 240)); });
+  p.on('pageerror', e => { errs.push(e.message); console.log('[pageerror]', e.message.slice(0, 400)); });
+  await p.goto(URL, { waitUntil: 'load' });
+  await p.waitForTimeout(1200);
+  await p.screenshot({ path: OUT + 'web_01_poster.png' });
+  await p.click('#enter');
+  await p.waitForFunction(() => document.body.dataset.ready, null, { timeout: 60000 }).catch(e => console.log('not ready', e.message));
+  await p.waitForTimeout(2500);
+  await p.screenshot({ path: OUT + 'web_02_scene.png' });
+  console.log('state', await p.evaluate(() => document.body.dataset.state));
+  await b.close();
+})();

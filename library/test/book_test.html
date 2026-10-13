@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>book test</title>
+<style>html,body{margin:0;height:100%;background:#0f1512;overflow:hidden}canvas{display:block;width:100vw;height:100vh}
+#ui{position:fixed;left:10px;top:10px;color:#ddd;font:12px monospace;z-index:2}button{margin:2px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body><div id="ui"><button id="open">open</button><button id="close">close</button><button id="prev">prev</button><button id="next">next</button>
+<select id="bk"><option>code</option><option>moving</option><option>untold</option></select><span id="st"></span></div><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { OpenBook } from '../../js/library/book3d.js';
+import { BookUI } from '../../js/library/bookui.js';
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.setSize(innerWidth, innerHeight, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.localClippingEnabled = true;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x120d08);
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.01, 10);
+const q = new URLSearchParams(location.search);
+camera.position.set(+(q.get('cx') || 0), +(q.get('cy') || 0.05), +(q.get('cz') || 0.62)); camera.lookAt(0, 0, 0);
+scene.add(new THREE.HemisphereLight(0xffe7c2, 0x2a1a0c, 0.9));
+const key = new THREE.PointLight(0xffa860, 0.9, 3, 1.6); key.position.set(-0.4, 0.3, 0.5); scene.add(key);
+const manifest = await (await fetch('../../assets/library/pages/manifest.json')).json();
+const dimsOf = { code: { t: 0.068, h: 0.297, d: 0.205 }, moving: { t: 0.06, h: 0.285, d: 0.2 }, untold: { t: 0.074, h: 0.305, d: 0.205 } };
+let book, ui;
+function make(id) {
+  if (book) { scene.remove(book.root); book.dispose(); ui && ui.detach(); }
+  book = new OpenBook({ dims: dimsOf[id], data: manifest.books[id], baseUrl: '../../assets/library/pages/', anisotropy: 8, hooks: { spread: (i) => st.textContent = ' spread ' + i, video: () => {} } });
+  book.root.rotation.y = -Math.PI / 2; book.root.position.set(0, -0.145, 0); scene.add(book.root);
+  ui = new BookUI({ canvas, getCamera: () => camera, book, onClose: () => book.open(false), onLink: l => console.log('link', l.href) });
+  ui.attach(); window.book = book;
+}
+const st = document.getElementById('st');
+make('code'); book.root.visible = true;
+document.getElementById('open').onclick = () => book.open(true);
+document.getElementById('close').onclick = () => book.open(false);
+document.getElementById('next').onclick = () => book.next();
+document.getElementById('prev').onclick = () => book.prev();
+document.getElementById('bk').onchange = e => { make(e.target.value); book.open(true); };
+if (q.get('open')) book.open(true);
+let last = performance.now();
+renderer.setAnimationLoop(t => { const dt = Math.min(0.05, (t - last) / 1000); last = t; book.update(dt); renderer.render(scene, camera); });
+window.__ready = true; window.camera = camera; window.THREE = THREE; window.scene = scene;
+</script></body></html>

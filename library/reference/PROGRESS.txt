@@ -1,0 +1,1 @@
+[clip] started frame render 1-120 (1280x720 160spp) -> renders/_v2_frames/clip/f_NNNN.png ; resumable (re-run same command: existing frames skipped). Log v2/tmp/clip_render.log

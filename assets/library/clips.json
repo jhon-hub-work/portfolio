@@ -1,0 +1,252 @@
+{
+ "schema": 1,
+ "fps": 24,
+ "time_convention": "glTF animation time t = (frame - 1) / 24 (frame 1 = t 0). All frame numbers below are Blender frames (1-based).",
+ "rest_pose": "Rest pose of the scene = frame 1 of any clip (hand off-screen right, books in place). Hide the HandRig node while no clip plays: at 16:9 its sleeve just touches the right frame edge and on ultra-wide screens it shows. The three clips start with the books within 1 mm / 0.7 deg of each other (red settles about 1 mm in the first frames of grab_blue).",
+ "clips": {
+  "grab_red": {
+   "node": "Book3_Untold",
+   "book_label": "Untold Chapters",
+   "animated_nodes": [
+    "HandRig",
+    "Book3_Untold"
+   ],
+   "start_frame": 1,
+   "end_frame": 204,
+   "end_t": 8.4583,
+   "duration_s": 8.4583,
+   "reach_start_frame": 14,
+   "think_start_frame": 56,
+   "think_end_frame": 78,
+   "hook_frame": 94,
+   "tilt_end_frame": 113,
+   "grip_frame": 132,
+   "grip_t": 5.4583,
+   "woosh_frame": 138,
+   "woosh_t": 5.7083,
+   "pull_end_frame": 151,
+   "book_in_hand_frame": 204,
+   "book_in_hand_t": 8.4583,
+   "putback": {
+    "speed": 2.5,
+    "note": "play reversed from the end, skip the think beat",
+    "segments": [
+     {
+      "from_frame": 204,
+      "to_frame": 78,
+      "from_t": 8.4583,
+      "to_t": 3.2083
+     },
+     {
+      "from_frame": 56,
+      "to_frame": 1,
+      "from_t": 2.2917,
+      "to_t": 0.0
+     }
+    ]
+   }
+  },
+  "grab_blue": {
+   "node": "Book1_Code",
+   "book_label": "Code & Automation",
+   "animated_nodes": [
+    "HandRig",
+    "Book1_Code",
+    "Book3_Untold"
+   ],
+   "start_frame": 1,
+   "end_frame": 228,
+   "end_t": 9.4583,
+   "duration_s": 9.4583,
+   "reach_start_frame": 14,
+   "think_start_frame": 56,
+   "think_end_frame": 78,
+   "hook_frame": 94,
+   "tilt_end_frame": 113,
+   "grip_frame": 132,
+   "grip_t": 5.4583,
+   "woosh_frame": 138,
+   "woosh_t": 5.7083,
+   "pull_end_frame": 151,
+   "book_in_hand_frame": 204,
+   "book_in_hand_t": 8.4583,
+   "putback": {
+    "speed": 2.5,
+    "note": "play reversed from the end, skip the think beat",
+    "segments": [
+     {
+      "from_frame": 228,
+      "to_frame": 78,
+      "from_t": 9.4583,
+      "to_t": 3.2083
+     },
+     {
+      "from_frame": 56,
+      "to_frame": 1,
+      "from_t": 2.2917,
+      "to_t": 0.0
+     }
+    ]
+   },
+   "red_landing_frame": 177,
+   "red_landing_t": 7.3333,
+   "thud_note": "red hits green at frame 177 (first impact): play the thud there; red keeps settling until frame 228"
+  },
+  "grab_green": {
+   "node": "Book2_Moving",
+   "book_label": "Moving Pictures",
+   "animated_nodes": [
+    "HandRig",
+    "Book2_Moving"
+   ],
+   "start_frame": 1,
+   "end_frame": 204,
+   "end_t": 8.4583,
+   "duration_s": 8.4583,
+   "reach_start_frame": 14,
+   "think_start_frame": 56,
+   "think_end_frame": 78,
+   "hook_frame": 94,
+   "tilt_end_frame": 113,
+   "grip_frame": 132,
+   "grip_t": 5.4583,
+   "woosh_frame": 138,
+   "woosh_t": 5.7083,
+   "pull_end_frame": 151,
+   "book_in_hand_frame": 204,
+   "book_in_hand_t": 8.4583,
+   "putback": {
+    "speed": 2.5,
+    "note": "play reversed from the end, skip the think beat",
+    "segments": [
+     {
+      "from_frame": 204,
+      "to_frame": 78,
+      "from_t": 8.4583,
+      "to_t": 3.2083
+     },
+     {
+      "from_frame": 56,
+      "to_frame": 1,
+      "from_t": 2.2917,
+      "to_t": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "nodes": {
+  "books": [
+   "Book1_Code",
+   "Book2_Moving",
+   "Book3_Untold"
+  ],
+  "book_pages_children": [
+   "Book1_Code_pages",
+   "Book2_Moving_pages",
+   "Book3_Untold_pages"
+  ],
+  "hand": [
+   "HandRig",
+   "Hand"
+  ],
+  "camera": "Camera",
+  "fire_anchor": "FireAnchor",
+  "fire_card": "FireCard",
+  "environment": [
+   "Env_Shelf",
+   "Env_Wall",
+   "Env_Fire",
+   "Env_Books"
+  ],
+  "click_targets": "the three book nodes (node.userData.click_target); each has a *_pages child that belongs to it"
+ },
+ "camera": {
+  "node": "Camera",
+  "yfov_deg": 21.3671,
+  "aspect_ref": 1.77778,
+  "sensor_fit": "VERTICAL",
+  "lens_mm": 63.60839080810547,
+  "sensor_height_mm": 24,
+  "lens_shift_y": -0.34195804595947266,
+  "lens_shift_x": 0,
+  "note": "glTF cameras cannot carry lens shift: the hero framing has a vertical lens shift of -0.3420 x the frame height (negative = frame window lower than the optical axis). In three.js: th = tan(fov/2); off = shift_y * 2 * th; projectionMatrix.makePerspective(-near*th*aspect, near*th*aspect, near*(th+off), near*(-th+off), near, far). That reproduces poster.webp pixel for pixel (checked).",
+  "parallax": "the site may move the camera a few cm / <= 2 deg; the baked environment was projected from this exact camera"
+ },
+ "fire": {
+  "anchor_node": "FireAnchor",
+  "anchor_world_blender": null,
+  "card_node": "FireCard",
+  "loop": {
+   "files": [
+    "fire_loop.webm",
+    "fire_loop.mp4"
+   ],
+   "light": "fire_light.json",
+   "note": "flames on black, FULL-RANGE video (black = true 0): additive blending, depthWrite false, toneMapped false, colorSpace sRGB",
+   "frames": 84,
+   "duration_s": 3.5,
+   "fps": 24,
+   "sparks": "not in the loop (the site adds its own particles)"
+  },
+  "anchor_world_gltf": [
+   0.2892,
+   -0.3885,
+   -1.9177
+  ],
+  "card": {
+   "width_m": 0.4798,
+   "height_m": 0.4842,
+   "center_world_gltf": [
+    0.2923,
+    -0.3669,
+    -1.9156
+   ],
+   "distance_from_camera_m": 3.0,
+   "video_px": [
+    508,
+    512
+   ],
+   "frame_crop_of_hero_16x9": [
+    0.0,
+    0.5528,
+    0.2384,
+    0.9806
+   ],
+   "note": "The video was pre-attenuated x0.55 (display-referred additive over the already-lit hearth overshoots; 0.5 fitted the Cycles poster best). Screen blending (CustomBlending: src OneFactor, dst OneMinusSrcColor) with the video x1.4 is the other good option. The right part of the card is hidden behind the shelf upright (depth test does that)."
+  }
+ },
+ "environment_materials": {
+  "note": "Env_* base colour textures are the fire-lit Cycles render projected into the atlas (display-referred, flames and sparks removed). Use them unlit: material.emissiveMap = material.map; emissive = white; color = black; roughness 1. Flicker = emissiveIntensity * (1 + k * (fire_light - 0.5)). If you prefer lights: ambient of intensity pi (r155+) reproduces the baked look, extra light then brightens it.",
+  "hero_and_hand": "PBR (base colour, tangent normal, ORM: G = roughness, B = metallic; gold foil is metallic). Not lit in the bake. Starting recipe (see library/blender/export/loadtest/index.html): directional 0xff7a2c x2.6 from Blender (-0.85,-0.65,0.20), 0xff5c18 x1.0 from (-0.55,-0.45,-0.20), 0x7399ff x0.9 from (0.95,-0.9,0.75), hemisphere 0x302840/0x180c06 x0.3, scene.environment (RoomEnvironment) at 0.04, NoToneMapping, sRGB output."
+ },
+ "compression": {
+  "geometry": "KHR_draco_mesh_compression (three DRACOLoader, decoder from the same pinned three version)",
+  "textures": "EXT_texture_webp (KTX2 not available: toktx is not installed on this machine)",
+  "animation": "uncompressed, resampled (tolerance 5e-5)"
+ },
+ "files": {
+  "scene.glb": {
+   "bytes": 1890892
+  },
+  "fire_loop.webm": {
+   "bytes": 672281
+  },
+  "fire_loop.mp4": {
+   "bytes": 796696
+  },
+  "fire_light.json": {
+   "bytes": 902
+  },
+  "poster.webp": {
+   "bytes": 178424
+  },
+  "poster_mobile.webp": {
+   "bytes": 166054
+  },
+  "hotspots.json": {
+   "bytes": 1281
+  }
+ },
+ "hotspots": "hotspots.json"
+}

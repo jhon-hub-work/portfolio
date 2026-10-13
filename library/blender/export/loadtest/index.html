@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>scene.glb load test</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1600), H = +(q.get('h') || 900);
+const envMode = q.get('env') || 'emissive';           // emissive | lit (baseColor x lights)
+const AMB = +(q.get('amb') || 0.0), PT = +(q.get('pt') || 2), HERO_AMB = +(q.get('hamb') || 0.3);
+const glb = q.get('glb') || '/assets/library/scene.glb';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000);
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = +(q.get('envi') || 0.04);
+
+const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+const loader = new GLTFLoader().setDRACOLoader(draco);
+const t0 = performance.now();
+const gltf = await new Promise((res, rej) => loader.load(glb, res, undefined, rej));
+const loadMs = performance.now() - t0;
+scene.add(gltf.scene);
+const byName = {}; gltf.scene.traverse(o => { byName[o.name] = o; });
+const camNode = byName['Camera'];
+const camera = camNode.children.find(c => c.isCamera) || (() => { let c; camNode.traverse(o => { if (o.isCamera) c = o; }); return c; })();
+const extras = camNode.userData || {};
+const shiftY = extras.shift_y ?? -0.342, sensorH = extras.sensor_height_mm ?? 24, lens = extras.lens_mm ?? 63.6;
+camera.aspect = W / H;
+camera.updateProjectionMatrix = function () {
+  const n = this.near, f = this.far;
+  const th0 = Math.tan(THREE.MathUtils.degToRad(this.fov / 2));       // vertical half tan (sensor fit VERTICAL)
+  const zoom = +(q.get('zoom') || 1), tx = +(q.get('tx') || 0), ty = +(q.get('ty') || 0);   // test-only close-up: zoom into NDC point (tx,ty)
+  const th = th0 / zoom;
+  const off = shiftY * 2 * th0 + ty * th0 * (1 - 1 / zoom);
+  const cxo = tx * th0 * this.aspect * (1 - 1 / zoom);
+  const top = n * (th + off), bottom = n * (-th + off), right = n * (th * this.aspect + cxo), left = n * (-th * this.aspect + cxo);
+  this.projectionMatrix.makePerspective(left, right, top, bottom, n, f);
+  this.projectionMatrixInverse.copy(this.projectionMatrix).invert();
+};
+camera.updateProjectionMatrix();
+
+// lights: ambient + one point light at FireAnchor
+const anchor = byName['FireAnchor'];
+const apos = new THREE.Vector3(); anchor.getWorldPosition(apos);
+const pt = new THREE.PointLight(0xff8a3a, PT, 0, 2); pt.position.copy(apos); scene.add(pt);
+const amb = new THREE.AmbientLight(0xffffff, AMB); scene.add(amb);
+const heroAmb = HERO_AMB;
+
+const heroNames = new Set(['Book1_Code', 'Book2_Moving', 'Book3_Untold', 'Hand']);
+gltf.scene.traverse(o => {
+  if (!o.isMesh) return;
+  const m = o.material;
+  if (o.name.startsWith('Env_')) {
+    if (envMode === 'emissive') {                    // exact baked look, flicker via emissiveIntensity
+      m.emissiveMap = m.map; m.emissive = new THREE.Color(1, 1, 1); m.color = new THREE.Color(0, 0, 0); m.roughness = 1; m.metalness = 0;
+    }
+    m.needsUpdate = true; o.userData.env = true;
+  }
+  o.frustumCulled = false;
+});
+// hero / hand are PBR: they get the light rig of the Cycles scene (Blender coords -> three: x, z, -y): warm key from front-left,
+// low warm kicker, faint cool fill from the right, plus the point light at FireAnchor
+const L = (col, k, x, y, z) => { const d = new THREE.DirectionalLight(col, k); d.position.set(x, z, -y); d.target.position.set(0.1, 0.12, 0); scene.add(d); scene.add(d.target); return d; };
+const key = L(0xff7a2c, +(q.get('key') || 2.6), -0.85, -0.65, 0.20);
+const low = L(0xff5c18, +(q.get('low') || 1.0), -0.55, -0.45, -0.20);
+const cool = L(0x7399ff, +(q.get('cool') || 0.9), 0.95, -0.9, 0.75);
+const hemi = new THREE.HemisphereLight(0x302840, 0x180c06, heroAmb); scene.add(hemi);
+// fire card: the loop video, additive
+let fireVid = null, fireTex = null, fireCv = null, fireCtx = null;
+const card = byName['FireCard'];
+if (card && q.get('fire') !== '0') {
+  fireVid = document.createElement('video'); fireVid.src = q.get('fvid') || '/assets/library/fire_loop.webm'; fireVid.muted = true; fireVid.loop = true; fireVid.playsInline = true; fireVid.crossOrigin = 'anonymous';
+  const ok = await new Promise(res => { fireVid.addEventListener('loadeddata', () => res(true), { once: true }); fireVid.addEventListener('error', () => res(false), { once: true }); fireVid.load(); });
+  if (ok) {
+    fireCv = document.createElement('canvas'); fireCv.width = fireVid.videoWidth; fireCv.height = fireVid.videoHeight; fireCtx = fireCv.getContext('2d', { willReadFrequently: true }); fireCtx.drawImage(fireVid, 0, 0);
+    const vt = new THREE.CanvasTexture(fireCv); vt.colorSpace = THREE.SRGBColorSpace; fireTex = vt;       // (headless Edge never presents video frames to WebGL: copy through a 2D canvas)
+    card.material = q.get('fdbg') ? new THREE.MeshBasicMaterial({ map: vt, toneMapped: false }) : new THREE.MeshBasicMaterial({ map: vt, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, toneMapped: false });
+    card.renderOrder = 5;
+  } else { card.visible = false; fireVid = null; }
+} else if (card) card.visible = false;
+const mixer = new THREE.AnimationMixer(gltf.scene);
+const clips = Object.fromEntries(gltf.animations.map(a => [a.name, a]));
+window.__info = { loadMs, clips: Object.keys(clips), durations: Object.fromEntries(Object.entries(clips).map(([k, v]) => [k, v.duration])),
+                  nodes: ['Book1_Code', 'Book2_Moving', 'Book3_Untold', 'HandRig', 'Hand', 'Camera', 'FireAnchor', 'FireCard'].map(n => [n, !!byName[n]]),
+                  fov: camera.fov, lens, shiftY, anchor: apos.toArray() };
+window.shot = async (clip, frame, fireFrame) => {
+  if (fireVid && fireFrame !== undefined) { await new Promise(res => { fireVid.addEventListener('seeked', () => res(), { once: true }); fireVid.currentTime = (fireFrame + 0.5) / 24; }); await new Promise(r => requestAnimationFrame(() => r())); if (fireTex) { fireCtx.drawImage(fireVid, 0, 0); fireTex.needsUpdate = true; window.__fp = Array.from(fireCtx.getImageData(250, 350, 1, 1).data); window.__ft = fireVid.currentTime; } }
+  mixer.stopAllAction();
+  if (clip) { const a = mixer.clipAction(clips[clip]); a.play(); a.paused = true; a.time = (frame - 1) / 24; mixer.update(0); }
+  gltf.scene.updateMatrixWorld(true);
+  renderer.render(scene, camera);
+  return true;
+};
+window.__card = card ? { visible: card.visible, mat: card.material.type, hasMap: !!card.material.map, vid: fireVid ? [fireVid.readyState, fireVid.videoWidth, fireVid.currentTime] : null } : null;
+window.__ready = true;
+await window.shot(null, 1, 20);
+</script></body></html>

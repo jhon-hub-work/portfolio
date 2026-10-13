@@ -1,0 +1,319 @@
+{
+ "per_phase": {
+  "first-paint": 220710,
+  "enter": 1342163,
+  "book-blue": 699157,
+  "book-green": 6627553,
+  "book-red": 35584
+ },
+ "rows": [
+  {
+   "phase": "book-green",
+   "u": "/assets/video/reel-3.mp4",
+   "host": "localhost:8899",
+   "bytes": 2255089,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/video/reel-2.mp4",
+   "host": "localhost:8899",
+   "bytes": 1941224,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/video/reel-6.mp4",
+   "host": "localhost:8899",
+   "bytes": 1626024,
+   "note": ""
+  },
+  {
+   "phase": "enter",
+   "u": "/assets/library/music.mp3",
+   "host": "localhost:8899",
+   "bytes": 1339691,
+   "note": ""
+  },
+  {
+   "phase": "first-paint",
+   "u": "/assets/library/poster_mobile.webp",
+   "host": "localhost:8899",
+   "bytes": 166259,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/video/reel-6.jpg",
+   "host": "localhost:8899",
+   "bytes": 79878,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/video/reel-3.jpg",
+   "host": "localhost:8899",
+   "bytes": 77104,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-4-L.webp",
+   "host": "localhost:8899",
+   "bytes": 73436,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-3-L.webp",
+   "host": "localhost:8899",
+   "bytes": 72032,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-1-L.webp",
+   "host": "localhost:8899",
+   "bytes": 71110,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-5-L.webp",
+   "host": "localhost:8899",
+   "bytes": 67580,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-2-L.webp",
+   "host": "localhost:8899",
+   "bytes": 67138,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-2-R.webp",
+   "host": "localhost:8899",
+   "bytes": 63498,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/library/pages/moving-6-L.webp",
+   "host": "localhost:8899",
+   "bytes": 62100,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-4-R.webp",
+   "host": "localhost:8899",
+   "bytes": 61520,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/library/pages/moving-2-L.webp",
+   "host": "localhost:8899",
+   "bytes": 61416,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/library/pages/moving-3-L.webp",
+   "host": "localhost:8899",
+   "bytes": 60674,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/video/showreel.jpg",
+   "host": "localhost:8899",
+   "bytes": 59936,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/library/pages/moving-reel-L.webp",
+   "host": "localhost:8899",
+   "bytes": 56726,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/video/reel-2.jpg",
+   "host": "localhost:8899",
+   "bytes": 55876,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/library/pages/moving-6-R.webp",
+   "host": "localhost:8899",
+   "bytes": 55632,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/library/pages/moving-3-R.webp",
+   "host": "localhost:8899",
+   "bytes": 54000,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-end.webp",
+   "host": "localhost:8899",
+   "bytes": 53220,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/library/pages/moving-end.webp",
+   "host": "localhost:8899",
+   "bytes": 52910,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-1-R.webp",
+   "host": "localhost:8899",
+   "bytes": 47612,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-title.webp",
+   "host": "localhost:8899",
+   "bytes": 47318,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/library/pages/moving-reel-R.webp",
+   "host": "localhost:8899",
+   "bytes": 44902,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/library/pages/moving-2-R.webp",
+   "host": "localhost:8899",
+   "bytes": 44580,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-5-R.webp",
+   "host": "localhost:8899",
+   "bytes": 41956,
+   "note": ""
+  },
+  {
+   "phase": "book-green",
+   "u": "/assets/library/pages/moving-title.webp",
+   "host": "localhost:8899",
+   "bytes": 39482,
+   "note": ""
+  },
+  {
+   "phase": "book-red",
+   "u": "/assets/library/pages/untold-R.webp",
+   "host": "localhost:8899",
+   "bytes": 35584,
+   "note": ""
+  },
+  {
+   "phase": "book-blue",
+   "u": "/assets/library/pages/code-3-R.webp",
+   "host": "localhost:8899",
+   "bytes": 29910,
+   "note": ""
+  },
+  {
+   "phase": "first-paint",
+   "u": "/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2",
+   "host": "fonts.gstatic.com",
+   "bytes": 29429,
+   "note": ""
+  },
+  {
+   "phase": "first-paint",
+   "u": "/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeE9KK5U5Ck.woff2",
+   "host": "fonts.gstatic.com",
+   "bytes": 9891,
+   "note": ""
+  },
+  {
+   "phase": "first-paint",
+   "u": "/js/library/main.js",
+   "host": "localhost:8899",
+   "bytes": 4410,
+   "note": "raw 11098 -> gzip 4110"
+  },
+  {
+   "phase": "first-paint",
+   "u": "/css/library.css",
+   "host": "localhost:8899",
+   "bytes": 4077,
+   "note": "raw 13094 -> gzip 3777"
+  },
+  {
+   "phase": "book-blue",
+   "u": "/js/library/book2d.js",
+   "host": "localhost:8899",
+   "bytes": 2827,
+   "note": "raw 7120 -> gzip 2527"
+  },
+  {
+   "phase": "first-paint",
+   "u": "/index.html",
+   "host": "localhost:8899",
+   "bytes": 2490,
+   "note": "raw 6318 -> gzip 2190"
+  },
+  {
+   "phase": "first-paint",
+   "u": "/js/library/audio.js",
+   "host": "localhost:8899",
+   "bytes": 2408,
+   "note": "raw 5789 -> gzip 2108"
+  },
+  {
+   "phase": "first-paint",
+   "u": "/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap",
+   "host": "fonts.googleapis.com",
+   "bytes": 1223,
+   "note": ""
+  },
+  {
+   "phase": "enter",
+   "u": "/assets/library/pages/manifest.json",
+   "host": "localhost:8899",
+   "bytes": 1133,
+   "note": "raw 3459 -> gzip 833"
+  },
+  {
+   "phase": "enter",
+   "u": "/assets/library/hotspots.json",
+   "host": "localhost:8899",
+   "bytes": 816,
+   "note": "raw 1281 -> gzip 516"
+  },
+  {
+   "phase": "first-paint",
+   "u": "/assets/favicon.svg",
+   "host": "localhost:8899",
+   "bytes": 523,
+   "note": "raw 302 -> gzip 223"
+  },
+  {
+   "phase": "enter",
+   "u": "/assets/favicon.svg",
+   "host": "localhost:8899",
+   "bytes": 523,
+   "note": "raw -191 -> gzip 223"
+  }
+ ]
+}

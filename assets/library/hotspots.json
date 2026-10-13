@@ -1,0 +1,63 @@
+{
+ "note": "boxes are normalised 0..1 of the image (origin top-left, y down) around each book at rest; node names are the glTF nodes",
+ "books": {
+  "Book1_Code": "blue / CODE & AUTOMATION / middle",
+  "Book2_Moving": "green / MOVING PICTURES / right",
+  "Book3_Untold": "red / UNTOLD CHAPTERS / leaning left"
+ },
+ "images": {
+  "poster.webp": {
+   "file": "poster.webp",
+   "width": 1600,
+   "height": 900,
+   "boxes": {
+    "Book1_Code": {
+     "x0": 0.4794,
+     "y0": 0.2011,
+     "x1": 0.6488,
+     "y1": 0.8211
+    },
+    "Book2_Moving": {
+     "x0": 0.6462,
+     "y0": 0.2233,
+     "x1": 0.7194,
+     "y1": 0.7967
+    },
+    "Book3_Untold": {
+     "x0": 0.3781,
+     "y0": 0.1756,
+     "x1": 0.5687,
+     "y1": 0.8422
+    }
+   },
+   "frame": 94,
+   "camera": null
+  },
+  "poster_mobile.webp": {
+   "file": "poster_mobile.webp",
+   "width": 900,
+   "height": 1600,
+   "boxes": {
+    "Book1_Code": {
+     "x0": 0.3789,
+     "y0": 0.3412,
+     "x1": 0.71,
+     "y1": 0.7238
+    },
+    "Book2_Moving": {
+     "x0": 0.7056,
+     "y0": 0.355,
+     "x1": 0.8489,
+     "y1": 0.7087
+    },
+    "Book3_Untold": {
+     "x0": 0.1822,
+     "y0": 0.325,
+     "x1": 0.5544,
+     "y1": 0.7369
+    }
+   },
+   "frame": 94
+  }
+ }
+}

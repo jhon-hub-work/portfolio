@@ -1,0 +1,38 @@
+[
+ {
+  "name": "f05",
+  "cur": "D:/Work/Claude/portfolio/library/blender/v2/hand_track/fit_05_L_hm5.json",
+  "prev": "D:/Work/Claude/portfolio/library/blender/v2/hm5/p05_prev.json",
+  "next": "D:/Work/Claude/portfolio/library/blender/v2/hm5/p05_next.json",
+  "shutter": 0.45,
+  "fstop": 1.4,
+  "focus": 1.6,
+  "sfstop": 1.8,
+  "sfocus": 1.25,
+  "out": "D:/Work/Claude/portfolio/library/blender/v2/hm5/s05"
+ },
+ {
+  "name": "f14",
+  "cur": "D:/Work/Claude/portfolio/library/blender/v2/hand_track/fit_14_L_hm5.json",
+  "prev": "D:/Work/Claude/portfolio/library/blender/v2/hm5/p14_prev.json",
+  "next": "D:/Work/Claude/portfolio/library/blender/v2/hm5/p14_next.json",
+  "shutter": 0.45,
+  "fstop": 1.8,
+  "focus": 1.0,
+  "sfstop": 1.8,
+  "sfocus": 0.88,
+  "out": "D:/Work/Claude/portfolio/library/blender/v2/hm5/s14"
+ },
+ {
+  "name": "f28",
+  "cur": "D:/Work/Claude/portfolio/library/blender/v2/hand_track/fit_28_L_hm5.json",
+  "prev": "D:/Work/Claude/portfolio/library/blender/v2/hm5/p28_prev.json",
+  "next": "D:/Work/Claude/portfolio/library/blender/v2/hm5/p28_next.json",
+  "shutter": 0.4,
+  "fstop": 1.8,
+  "focus": 0.95,
+  "sfstop": 1.8,
+  "sfocus": 0.88,
+  "out": "D:/Work/Claude/portfolio/library/blender/v2/hm5/s28"
+ }
+]

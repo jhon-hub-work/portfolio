@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><title>make stand-in glb</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+const D = THREE.MathUtils.degToRad;
+const bl = (x, y, z) => new THREE.Vector3(x, z, -y);            // Blender world -> glTF
+const mat = (c, r = 0.8) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+const scene = new THREE.Scene();
+// room
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), mat(0x2a1c12)); wall.name = 'Wall'; wall.position.copy(bl(0.2, 0.34, 0.2)); scene.add(wall);
+const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.03, 0.34), mat(0x4a2d18)); shelf.name = 'ShelfBoard'; shelf.position.copy(bl(0.25, 0.16, -0.015)); scene.add(shelf);
+const up = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.6, 0.34), mat(0x3d2412)); up.name = 'Upright_L'; up.position.copy(bl(-0.16, 0.16, 0.2)); scene.add(up);
+const top = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.04, 0.34), mat(0x3d2412)); top.name = 'ShelfTop'; top.position.copy(bl(0.25, 0.16, 0.42)); scene.add(top);
+// books: shell in Blender local coords (x thickness, y depth from the spine apex, z height) -> glTF (x, z, -y)
+function shellGeo(t, h, d) {
+  const SAG = 0.17, s = SAG * t, R = ((t / 2) ** 2 + s * s) / (2 * s), a = Math.asin((t / 2) / R), C = 0.0035;
+  const pts = (r, off) => { const o = []; o.push([t / 2 - off, d]); o.push([t / 2 - off, s]); for (let i = 0; i <= 24; i++) { const ph = a - 2 * a * i / 24; o.push([r * Math.sin(ph), R - r * Math.cos(ph)]); } o.push([-t / 2 + off, s]); o.push([-t / 2 + off, d]); return o; };
+  const outer = pts(R, 0), inner = pts(R - C, C).reverse();
+  const shape = new THREE.Shape(outer.concat(inner).map(p => new THREE.Vector2(p[0], p[1])));
+  const g = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, steps: 1 });
+  g.rotateX(-Math.PI / 2);                                       // (x, y_l, e) -> (x, e, -y_l)
+  return g;
+}
+function makeBook(name, t, h, d, color) {
+  const shell = new THREE.Mesh(shellGeo(t, h, d), mat(color, 0.6)); shell.name = name;
+  const inset = t / 2 - 0.0035 - 0.0004;
+  const pages = new THREE.Mesh(new THREE.BoxGeometry(2 * inset, h - 0.007, d - 0.009), mat(0xb89a68, 0.9)); pages.name = name + '_pages';
+  pages.position.set(0, h / 2, -(0.0035 + (d - 0.009) / 2 + 0.014)); shell.add(pages);
+  return shell;
+}
+const blue = makeBook('Book1_Code', 0.068, 0.297, 0.205, 0x26396e), green = makeBook('Book2_Moving', 0.060, 0.285, 0.200, 0x2c4f3d), red = makeBook('Book3_Untold', 0.074, 0.305, 0.205, 0x6a2c35);
+blue.position.copy(bl(0.030 + 0.034, 0.012, 0.0012)); green.position.copy(bl(0.121 + 0.030, 0.012, 0.0012));
+// red: leans 20.5 deg about the Blender Y axis (glTF -Z), touching blue's left face
+red.rotation.z = -D(20.5); red.updateMatrix();
+{ const m = red.matrix; let maxX = -1e9, minY = 1e9; const v = new THREE.Vector3(); red.geometry.computeBoundingBox(); const b = red.geometry.boundingBox;
+  for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) { v.set(x, y, 0).applyMatrix4(m); maxX = Math.max(maxX, v.x); minY = Math.min(minY, v.y); }
+  red.position.copy(bl(0.030 - 0.001 - maxX, 0.035, 0.001)); red.position.y = 0.001 - minY; }
+scene.add(blue, green, red);
+const fx = [[0.184, 0.090, 0.262], [0.272, 0.052, 0.305], [0.326, 0.04, 0.316], [0.368, 0.042, 0.3], [0.412, 0.046, 0.262], [0.46, 0.058, 0.3]];
+fx.forEach((f, i) => { const b = new THREE.Mesh(new THREE.BoxGeometry(f[1], f[2], 0.2), mat([0x3f4838, 0x77705f, 0x5a5242, 0x77705f, 0x543424, 0x682a2c][i])); b.name = 'Far_' + i; b.position.copy(bl(f[0] + f[1] / 2, 0.1, f[2] / 2)); scene.add(b); });
+// camera (Blender hero): loc (-0.75,-1,0.322), yaw -34, 58.66 mm lens on a 24 mm tall sensor
+const cam = new THREE.PerspectiveCamera(2 * Math.atan(12 / 63.6) * 180 / Math.PI, 16 / 9, 0.05, 20); cam.name = 'Camera';
+cam.position.copy(bl(-0.75, -1.0, 0.322)); cam.rotation.set(0, -D(34), 0, 'YXZ'); scene.add(cam); cam.updateMatrixWorld();
+// fire
+const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion), right = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion);
+const fp = cam.position.clone().addScaledVector(fwd, 1.25).addScaledVector(right, -0.22).add(new THREE.Vector3(0, -0.2, 0));
+const anchor = new THREE.Object3D(); anchor.name = 'FireAnchor'; anchor.position.copy(fp); scene.add(anchor);
+const card = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.34), mat(0x000000)); card.name = 'FireCard'; card.position.copy(fp).add(new THREE.Vector3(0, 0.08, 0)); card.quaternion.copy(cam.quaternion); scene.add(card);
+// hand
+const rig = new THREE.Group(); rig.name = 'HandRig'; scene.add(rig);
+const hand = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.03, 0.11), mat(0xc58b6a, 0.6)); hand.name = 'Hand'; hand.position.set(0, 0, 0); rig.add(hand);
+const cuff = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.055, 0.09), mat(0xd8d2c0, 0.9)); cuff.name = 'Cuff'; cuff.position.set(0.0, 0.0, 0.1); rig.add(cuff);
+
+// animations
+const fps = 24, T = f => (f - 1) / fps;
+const qEul = (x, y, z) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z));
+function clip(name, book, end, extra) {
+  const hs = book.position.clone();
+  const top = new THREE.Vector3(0, book.name === 'Book3_Untold' ? 0.28 : 0.31, 0).applyQuaternion(book.quaternion);
+  const hb = hs.clone().add(top);
+  const reachFrom = hb.clone().add(new THREE.Vector3(0.55, 0.02, 0.28)), reachNear = hb.clone().add(new THREE.Vector3(0.02, 0.02, 0.06));
+  const pull = new THREE.Vector3(0.0, 0.035, 0.26);
+  const frames = [1, 14, 56, 78, 94, 132, 151, end];
+  const handPos = [reachFrom, reachFrom, reachNear, reachNear.clone().add(new THREE.Vector3(0, 0.004, 0)), hb, hb, hb.clone().add(pull.clone().multiplyScalar(0.8)), hb.clone().add(pull)];
+  const bookPos = frames.map((f, i) => i < 6 ? hs.clone() : hs.clone().add(pull.clone().multiplyScalar(i === 6 ? 0.8 : 1)));
+  const tilt = frames.map((f, i) => i < 6 ? 0 : D(i === 6 ? 14 : 20));
+  const times = frames.map(T);
+  const hq = qEul(0, -D(20), 0);
+  const tracks = [
+    new THREE.VectorKeyframeTrack('HandRig.position', times, handPos.flatMap(v => v.toArray())),
+    new THREE.QuaternionKeyframeTrack('HandRig.quaternion', times, frames.flatMap(() => hq.toArray())),
+    new THREE.VectorKeyframeTrack(book.name + '.position', times, bookPos.flatMap(v => v.toArray())),
+    new THREE.QuaternionKeyframeTrack(book.name + '.quaternion', times, tilt.flatMap(a => new THREE.Quaternion().multiplyQuaternions(book.quaternion, qEul(a, 0, 0)).toArray())),
+  ];
+  if (extra) tracks.push(...extra());
+  return new THREE.AnimationClip(name, -1, tracks);
+}
+const clips = [];
+clips.push(clip('grab_green', green, 204));
+clips.push(clip('grab_red', red, 204));
+clips.push(clip('grab_blue', blue, 228, () => {
+  // red slides into the gap (lands on green) between frames 112 and 170, then rests
+  const rp0 = red.position.clone(), rq0 = red.quaternion.clone();
+  const rp1 = rp0.clone().add(new THREE.Vector3(0.062, -0.004, 0)), rq1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -D(11)));
+  const ts = [1, 112, 150, 170, 228].map(T);
+  return [new THREE.VectorKeyframeTrack('Book3_Untold.position', ts, [rp0, rp0, rp1.clone().lerp(rp0, 0.2), rp1, rp1].flatMap(v => v.toArray())),
+          new THREE.QuaternionKeyframeTrack('Book3_Untold.quaternion', ts, [rq0, rq0, rq0.clone().slerp(rq1, 0.8), rq1, rq1].flatMap(q => q.toArray()))];
+}));
+const exporter = new GLTFExporter();
+exporter.parse(scene, result => {
+  const bytes = new Uint8Array(result); let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  window.__glb = btoa(s); window.__done = true;
+}, e => { window.__err = String(e); }, { binary: true, animations: clips });
+</script></body></html>
